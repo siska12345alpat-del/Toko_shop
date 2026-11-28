@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexno Shop - PixelChrome V5</title>
+    <!-- Font Pixel + Techy Y2K -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --pixel-dark: #1a1a2e;
+            --pixel-bg: #16213e;
+            --chrome-light: #e2e8f0;
+            --chrome-mid: #94a3b8;
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --pixel-green: #4ade80;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        body {
+            /* Background Metalik dengan Grid Pixel */
+            background-color: var(--pixel-bg);
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--chrome-light);
+            padding-bottom: 50px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- PRELOADER PIXEL CHROME --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--pixel-dark);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .loader-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Efek bingkai kotak pixel */
+            border: 4px dashed var(--chrome-mid);
+            border-radius: 4px;
+            padding: 10px;
+            background: rgba(0,0,0,0.5);
+            box-shadow: 0 0 20px var(--neon-blue), inset 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .loader-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .loader-circle-bg {
+            fill: none;
+            stroke: #334155;
+            stroke-width: 8;
+        }
+
+        .loader-circle-progress {
+            fill: none;
+            stroke: var(--neon-blue);
+            stroke-width: 8;
+            stroke-linecap: square; /* Kaku seperti pixel */
+            stroke-dasharray: 408.4; 
+            stroke-dashoffset: 408.4;
+            filter: drop-shadow(0 0 10px var(--neon-blue));
+        }
+
+        .loader-text {
+            font-family: 'Press Start 2P', cursive; /* Font Pixel */
+            font-size: 24px;
+            color: var(--chrome-light);
+            text-shadow: 2px 2px 0 var(--neon-pink);
+            z-index: 10;
+        }
+
+        /* Navbar Y2K Chrome */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            /* Gradasi Chrome Metalik */
+            background: linear-gradient(to bottom, #ffffff 0%, #cbd5e1 40%, #64748b 100%);
+            border-bottom: 4px solid #1e293b;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.5), inset 0 2px 0 #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px;
+            color: #0f172a;
+            text-shadow: 1px 1px 0 #fff;
+        }
+
+        .brand-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+            border: 3px solid #fff;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 16px;
+            box-shadow: 0 0 10px var(--neon-blue), inset 0 0 5px #fff;
+        }
+
+        .btn-nav {
+            background: linear-gradient(to bottom, #f8fafc, #94a3b8);
+            color: #0f172a;
+            padding: 8px 16px;
+            border: 3px solid #1e293b;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 12px;
+            font-family: 'Press Start 2P', cursive;
+            cursor: pointer;
+            box-shadow: inset 0 2px 0 #fff, 0 3px 0 #1e293b;
+            text-transform: uppercase;
+            transition: 0.1s;
+        }
+        .btn-nav:active {
+            box-shadow: inset 0 3px 5px rgba(0,0,0,0.4);
+            transform: translateY(3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .badge {
+            background: #0f172a;
+            color: var(--neon-blue);
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-family: 'Press Start 2P', cursive;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+            opacity: 0; 
+        }
+
+        .hero h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 32px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            text-transform: uppercase;
+            color: var(--chrome-light);
+            text-shadow: 
+                3px 3px 0 #1e293b,
+                6px 6px 0 var(--neon-pink);
+            opacity: 0;
+        }
+
+        .hero h1 span {
+            color: var(--neon-blue);
+            text-shadow: 
+                3px 3px 0 #1e293b,
+                6px 6px 0 #fff;
+        }
+
+        .hero p {
+            color: var(--chrome-mid);
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.6;
+            max-width: 400px;
+            margin: 0 auto 30px auto;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            opacity: 0;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: 'Press Start 2P', cursive;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to bottom, var(--pixel-green) 0%, #16a34a 100%);
+            color: white;
+            border: 3px solid #14532d;
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 4px 0 #14532d;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to bottom, #f8fafc 0%, #cbd5e1 100%);
+            color: #0f172a;
+            border: 3px solid #1e293b;
+            box-shadow: inset 0 2px 0 #fff, 0 4px 0 #1e293b;
+        }
+
+        /* Pricing Cards (Pixel Chrome) */
+        .section-title {
+            text-align: center;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--chrome-light);
+            text-shadow: 2px 2px 0 #1e293b;
+            opacity: 0; 
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--chrome-mid);
+            font-size: 14px;
+            margin-bottom: 30px;
+            opacity: 0;
+        }
+
+        .pricing-container {
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+            border: 4px solid #1e293b;
+            border-radius: 4px;
+            padding: 25px;
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.6), inset 0 2px 0 #fff;
+            position: relative;
+            color: #0f172a;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .card.highlight {
+            background: linear-gradient(135deg, #dbeafe 0%, #60a5fa 100%);
+            border: 4px solid var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue), 6px 6px 0 rgba(0,0,0,0.6), inset 0 2px 0 #fff;
+        }
+
+        .card-badge {
+            background: #0f172a;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            padding: 4px 10px;
+            border-radius: 2px;
+            font-size: 10px;
+            font-family: 'Press Start 2P', cursive;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .card.highlight .card-badge {
+            background: var(--neon-pink);
+            color: white;
+            border-color: white;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+            color: #0f172a;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            font-family: 'Press Start 2P', cursive;
+            color: #1e293b;
+            text-shadow: 2px 2px 0 #fff;
+        }
+
+        .price span {
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            font-family: 'Rajdhani', sans-serif;
+            text-shadow: none;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .features li {
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-order {
+            width: 100%;
+            padding: 14px;
+            border-radius: 4px;
+            background: linear-gradient(to bottom, #ffffff 0%, #94a3b8 100%);
+            color: #0f172a;
+            border: 3px solid #1e293b;
+            font-weight: 700;
+            font-size: 12px;
+            font-family: 'Press Start 2P', cursive;
+            cursor: pointer;
+            box-shadow: inset 0 2px 0 #fff, 0 4px 0 #1e293b;
+            text-transform: uppercase;
+        }
+
+        .card.highlight .btn-order {
+            background: linear-gradient(to bottom, var(--neon-blue) 0%, #0284c7 100%);
+            color: white;
+            border: 3px solid #0369a1;
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 4px 0 #0369a1;
+        }
+
+        /* Modal Styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(to bottom, #e2e8f0, #94a3b8);
+            border: 4px solid #1e293b;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 400px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.8), inset 0 2px 0 #fff;
+            color: #0f172a;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ef4444;
+            color: white;
+            border: 3px solid #7f1d1d;
+            border-radius: 4px;
+            width: 32px;
+            height: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 3px 0 #7f1d1d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .modal-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #0f172a;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-family: 'Press Start 2P', cursive;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 3px solid #1e293b;
+            border-radius: 4px;
+            font-size: 15px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            background: #f8fafc;
+            outline: none;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .form-control:focus {
+            border-color: var(--neon-blue);
+            background: #fff;
+            box-shadow: 0 0 5px var(--neon-blue), inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .form-control.readonly-input {
+            background-color: #cbd5e1;
+            color: #475569;
+            cursor: not-allowed;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* QRIS Section */
+        .qris-img {
+            width: 100%;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border: 3px solid #1e293b;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-wa {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            text-decoration: none;
+            background: linear-gradient(to bottom, #4ade80 0%, #16a34a 100%);
+            color: white;
+            padding: 14px;
+            border: 3px solid #14532d;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-top: 15px;
+            font-size: 12px;
+            font-family: 'Press Start 2P', cursive;
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 4px 0 #14532d;
+        }
+        
+        .note {
+            font-size: 12px;
+            color: #1e293b;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* --- TOMBOL MUSIK Y2K --- */
+        .music-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #94a3b8 60%, #1e293b 100%);
+            color: #0f172a;
+            border: 3px solid #fff;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 4px 4px 0 #0f172a, 0 0 15px var(--neon-blue);
+            cursor: pointer;
+            z-index: 999;
+            font-size: 24px;
+        }
+
+        .music-btn.playing {
+            background: radial-gradient(circle at 30% 30%, #e0f2fe, var(--neon-blue) 60%, #0284c7 100%);
+            box-shadow: 4px 4px 0 #0f172a, 0 0 20px var(--neon-blue);
+            text-shadow: 0 0 5px #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER (LOADING SCREEN PIXEL) -->
+    <div id="preloader">
+        <div class="loader-container">
+            <svg class="loader-svg" viewBox="0 0 150 150">
+                <circle class="loader-circle-bg" cx="75" cy="75" r="65"></circle>
+                <circle class="loader-circle-progress" id="progressCircle" cx="75" cy="75" r="65"></circle>
+            </svg>
+            <div class="loader-text"><span id="loadingText">0</span>%</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            Lexno Shop
+        </div>
+        <button class="btn-nav" onclick="document.getElementById('paket').scrollIntoView({behavior: 'smooth'});">Lihat Paket</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="badge">● LISENSI DIGITAL</div>
+        <h1 class="gsap-title">Lexno Shop <span>V5</span></h1>
+        <p class="gsap-desc">Informasi aplikasi, pilihan lisensi, dan layanan pembelian dalam satu halaman yang ringkas dan jelas.</p>
+        
+        <div class="hero-buttons">
+            <a href="#paket" class="btn-primary hover-btn">Lihat paket <span class="arrow-icon">→</span></a>
+            <a href="https://wa.me/6285187593545" target="_blank" class="btn-secondary hover-btn">Admin <span class="arrow-icon">↗</span></a>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <div id="paket">
+        <h2 class="section-title">Pilih Lisensi</h2>
+        <p class="section-subtitle">Pilih paket yang sesuai sebelum menghubungi admin.</p>
+
+        <div class="pricing-container">
+            <!-- Trial -->
+            <div class="card gsap-card">
+                <span class="card-badge">TRIAL</span>
+                <div class="card-title">Trial Access</div>
+                <div class="price">Rp 5.000 <span>/ 1B</span></div>
+                <ul class="features">
+                    <li>✓ Lisensi 1B (Hari)</li>
+                    <li>✓ Aktivasi melalui admin</li>
+                    <li>✓ Dukungan pembelian</li>
+                </ul>
+                <button class="btn-order hover-btn" onclick="openOrder('Trial Access', '5.000')">Pilih paket</button>
+            </div>
+
+            <!-- Rakyat -->
+            <div class="card gsap-card">
+                <span class="card-badge">FREE</span>
+                <div class="card-title">Access Rakyat</div>
+                <div class="price">Rp 0 <span>(Free)</span></div>
+                <ul class="features">
+                    <li>✓ Akses dasar</li>
+                    <li>✓ Aktivasi melalui admin</li>
+                </ul>
+                <button class="btn-order hover-btn" onclick="openOrder('Access Rakyat (FREE)', '0')">Pilih paket</button>
+            </div>
+
+            <!-- Raja -->
+            <div class="card gsap-card">
+                <span class="card-badge">REGULER</span>
+                <div class="card-title">Access Raja</div>
+                <div class="price">Rp 8.000</div>
+                <ul class="features">
+                    <li>✓ Lisensi penuh</li>
+                    <li>✓ Aktivasi melalui admin</li>
+                    <li>✓ Dukungan pembelian</li>
+                </ul>
+                <button class="btn-order hover-btn" onclick="openOrder('Access Raja', '8.000')">Pilih paket</button>
+            </div>
+
+            <!-- Pangeran -->
+            <div class="card gsap-card">
+                <span class="card-badge">PREMIUM</span>
+                <div class="card-title">Access Pangeran</div>
+                <div class="price">Rp 15.000</div>
+                <ul class="features">
+                    <li>✓ Lisensi penuh</li>
+                    <li>✓ Aktivasi melalui admin</li>
+                    <li>✓ Dukungan pembelian</li>
+                </ul>
+                <button class="btn-order hover-btn" onclick="openOrder('Access Pangeran', '15.000')">Pilih paket</button>
+            </div>
+
+            <!-- Misteri -->
+            <div class="card gsap-card">
+                <span class="card-badge">VIP</span>
+                <div class="card-title">Access Misteri</div>
+                <div class="price">Rp 25.000</div>
+                <ul class="features">
+                    <li>✓ Lisensi penuh</li>
+                    <li>✓ Aktivasi melalui admin</li>
+                    <li>✓ Dukungan pembelian</li>
+                </ul>
+                <button class="btn-order hover-btn" onclick="openOrder('Access Misteri', '25.000')">Pilih paket</button>
+            </div>
+
+            <!-- King Misteri -->
+            <div class="card highlight gsap-card">
+                <div style="position: absolute; top: -12px; right: 15px; background: var(--neon-pink); color: white; padding: 4px 10px; border: 2px solid white; border-radius: 4px; font-size: 10px; font-family: 'Press Start 2P', cursive; font-weight: bold; box-shadow: 0 2px 0 #0f172a;">TERBAIK!</div>
+                <span class="card-badge">KING</span>
+                <div class="card-title">Access King Misteri</div>
+                <div class="price">Rp 45.000</div>
+                <ul class="features">
+                    <li>✓ Lisensi penuh (99 Tahun)</li>
+                    <li>✓ Update gratis sesuai ketentuan</li>
+                    <li>✓ Akses reseller sesuai ketentuan</li>
+                </ul>
+                <button class="btn-order hover-btn" onclick="openOrder('Access King Misteri', '45.000')">Pilih paket</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Order -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-content" id="modalContent">
+            <button class="close-btn hover-btn" onclick="closeModal()">X</button>
+            <h3 class="modal-title" id="modalTitle">Detail Pesanan</h3>
+            
+            <!-- Step 1: Form -->
+            <div id="step1">
+                <div class="form-group">
+                    <label>Paket Dipilih</label>
+                    <input type="text" class="form-control readonly-input" id="selectedPackage" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Username Akun</label>
+                    <input type="text" class="form-control" id="inputUser" placeholder="Ketik Username...">
+                </div>
+                <div class="form-group">
+                    <label>Password Akun</label>
+                    <input type="text" class="form-control" id="inputPass" placeholder="Ketik Password...">
+                </div>
+                <button class="btn-primary hover-btn" style="width: 100%; margin-top: 10px;" onclick="processOrder()">Lanjut Bayar</button>
+            </div>
+
+            <!-- Step 2: QRIS & WhatsApp -->
+            <div id="step2" class="hidden">
+                <p style="text-align: center; font-size: 14px; margin-bottom: 15px; font-weight: 600; color: #1e293b;">Silakan scan QRIS di bawah ini.</p>
+                <img src="https://files.catbox.moe/vhqo69.jpeg" alt="QRIS Lexno Shop" class="qris-img">
+                <div class="note">Setelah transfer, konfirmasi ke WhatsApp Admin.</div>
+                <a href="#" id="waLink" target="_blank" class="btn-wa hover-btn">Konfirmasi WA</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tombol Musik Bulat -->
+    <button class="music-btn hover-btn" id="musicBtn" onclick="toggleMusic()">
+        💿
+    </button>
+
+    <!-- Audio Element (Tersembunyi) -->
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/qy9rxz.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Javascript -->
+    <script>
+        /* --- PRELOADER ANIMATION LOGIC --- */
+        const preloader = document.getElementById('preloader');
+        const progressCircle = document.getElementById('progressCircle');
+        const loadingText = document.getElementById('loadingText');
+        
+        const circleLength = 408.4; 
+        let progressObj = { value: 0 };
+
+        const loadTl = gsap.timeline({
+            onComplete: () => {
+                gsap.to(preloader, {
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: "power2.inOut",
+                    onComplete: () => {
+                        preloader.style.display = 'none';
+                        startMainAnimations();
+                    }
+                });
+            }
+        });
+
+        loadTl.to(progressObj, {
+            value: 100,
+            duration: 2.5,
+            ease: "power1.inOut", // Ease yang lebih "kaku/tegas" untuk pixel
+            onUpdate: function() {
+                let currentVal = Math.round(progressObj.value);
+                loadingText.innerText = currentVal;
+                let offset = circleLength - (circleLength * currentVal / 100);
+                progressCircle.style.strokeDashoffset = offset;
+            }
+        });
+
+        /* --- FUNGSI ANIMASI UTAMA --- */
+        function startMainAnimations() {
+            const tl = gsap.timeline();
+
+            tl.to(".badge", { duration: 0.5, opacity: 1, y: -10, ease: "power2.out" })
+            .fromTo(".gsap-title", 
+                { opacity: 0, y: 30 }, 
+                { duration: 0.6, opacity: 1, y: 0, ease: "steps(5)" }, // Animasi patah-patah (pixel)
+                "-=0.3"
+            )
+            .fromTo(".gsap-desc", 
+                { opacity: 0, y: 20 }, 
+                { duration: 0.5, opacity: 1, y: 0, ease: "power2.out" }, 
+                "-=0.4"
+            )
+            .fromTo(".hero-buttons", 
+                { opacity: 0, scale: 0.9 }, 
+                { duration: 0.4, opacity: 1, scale: 1, ease: "back.out(2)" }, 
+                "-=0.2"
+            )
+            .fromTo(".section-title, .section-subtitle", 
+                { opacity: 0, y: 20 }, 
+                { duration: 0.5, opacity: 1, y: 0, stagger: 0.1, ease: "power2.out" }, 
+                "-=0.2"
+            )
+            .fromTo(".gsap-card", 
+                { opacity: 0, y: 50, rotationX: -20 }, 
+                { duration: 0.6, opacity: 1, y: 0, rotationX: 0, stagger: 0.15, ease: "back.out(1.5)" }, 
+                "-=0.3"
+            );
+        }
+
+        /* --- GSAP BUTTON ANIMATION --- */
+        const hoverBtns = document.querySelectorAll('.hover-btn');
+        
+        hoverBtns.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                gsap.to(btn, { scale: 1.05, duration: 0.1, ease: "power1.out" });
+            });
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, { scale: 1, duration: 0.1, ease: "power1.out" });
+            });
+            btn.addEventListener('mousedown', () => {
+                gsap.to(btn, { scale: 0.95, duration: 0.05 });
+            });
+            btn.addEventListener('mouseup', () => {
+                gsap.to(btn, { scale: 1.05, duration: 0.05 });
+            });
+        });
+
+        gsap.to(".arrow-icon", {
+            x: 5,
+            duration: 0.4,
+            repeat: -1,
+            yoyo: true,
+            ease: "steps(2)" // Gerakan patah-patah
+        });
+
+        gsap.to(".hero-buttons .hover-btn", {
+            y: -4,
+            duration: 1,
+            repeat: -1,
+            yoyo: true,
+            ease: "steps(4)", // Melayang patah-patah
+            stagger: 0.1
+        });
+
+        /* --- LOGIKA ORDER & MODAL --- */
+        let currentPackage = "";
+        let currentPrice = "";
+
+        function openOrder(packageName, price) {
+            currentPackage = packageName;
+            currentPrice = price;
+            
+            document.getElementById('selectedPackage').value = packageName + " - Rp " + price;
+            document.getElementById('inputUser').value = "";
+            document.getElementById('inputPass').value = "";
+            
+            document.getElementById('step1').classList.remove('hidden');
+            document.getElementById('step2').classList.add('hidden');
+            
+            document.getElementById('orderModal').classList.add('active');
+            
+            gsap.fromTo("#modalContent", 
+                { scale: 0.8, opacity: 0, y: 30 }, 
+                { scale: 1, opacity: 1, y: 0, duration: 0.3, ease: "steps(4)" } // Efek pop-out kotak
+            );
+        }
+
+        function closeModal() {
+            gsap.to("#modalContent", {
+                scale: 0.8,
+                opacity: 0,
+                y: 30,
+                duration: 0.2,
+                ease: "power2.in",
+                onComplete: () => {
+                    document.getElementById('orderModal').classList.remove('active');
+                }
+            });
+        }
+
+        function processOrder() {
+            const username = document.getElementById('inputUser').value;
+            const password = document.getElementById('inputPass').value;
+
+            if(!username || !password) {
+                gsap.fromTo("#modalContent", 
+                    { x: -10 }, 
+                    { x: 10, duration: 0.05, repeat: 5, yoyo: true, ease: "steps(1)", onComplete: () => gsap.set("#modalContent", {x: 0}) }
+                );
+                alert("Mohon isi Username dan Password terlebih dahulu!");
+                return;
+            }
+
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+
+            gsap.fromTo("#step2", 
+                { opacity: 0, y: 20 }, 
+                { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }
+            );
+
+            const waNumber = "6285187593545"; 
+            const message = `Halo Admin Lexno Shop,%0A%0ASaya ingin konfirmasi pembayaran:%0A%0A*Paket:* ${currentPackage}%0A*Harga:* Rp ${currentPrice}%0A*Username:* ${username}%0A*Password:* ${password}%0A%0AMohon segera diproses ya. Terima kasih!`;
+            
+            document.getElementById('waLink').href = `https://wa.me/${waNumber}?text=${message}`;
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('orderModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        /* --- FUNGSI MUSIK DENGAN GSAP --- */
+        const audio = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let spinTween; 
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.classList.add('playing');
+                musicBtn.innerHTML = "🎵"; 
+                
+                // Putaran patah-patah (steps) agar terasa retro
+                spinTween = gsap.to(musicBtn, {
+                    rotation: 360,
+                    duration: 2,
+                    repeat: -1, 
+                    ease: "steps(8)" 
+                });
+                
+                gsap.to(musicBtn, {
+                    boxShadow: "0 0 30px #00f3ff, inset 0 0 15px rgba(255,255,255,1)",
+                    scale: 1.1,
+                    duration: 0.3,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "steps(2)"
+                });
+
+            } else {
+                audio.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.innerHTML = "💿"; 
+                
+                if (spinTween) spinTween.kill(); 
+                gsap.killTweensOf(musicBtn); 
+                
+                gsap.set(musicBtn, { rotation: 0, scale: 1, boxShadow: "4px 4px 0 #0f172a, 0 0 15px var(--neon-blue)" });
+            }
+        }
+    </script>
+</body>
+</html>
